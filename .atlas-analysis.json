@@ -1,0 +1,220 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Qwen Code",
+  "projectDescription": "An open-source AI agent that lives in your terminal for code assistance and automation",
+  "theme": "palm",
+  "primaryColor": "#6d4ff3",
+  "lightColor": "#bca1f6",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/interactive-mode",
+              "features/headless-mode",
+              "features/commands",
+              "features/approval-modes",
+              "features/subagents",
+              "features/skills",
+              "features/mcp"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/model-providers",
+              "configuration/environment-variables",
+              "configuration/trusted-folders",
+              "configuration/qwenignore"
+            ]
+          },
+          {
+            "group": "IDE Integration",
+            "pages": [
+              "ide-integration/overview",
+              "ide-integration/vscode",
+              "ide-integration/zed",
+              "ide-integration/jetbrains"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/sandbox",
+              "advanced/lsp",
+              "advanced/token-caching",
+              "advanced/memory",
+              "advanced/checkpointing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": [
+              "cli/overview",
+              "cli/auth",
+              "cli/help",
+              "cli/clear",
+              "cli/compress",
+              "cli/model",
+              "cli/stats",
+              "cli/bug"
+            ]
+          },
+          {
+            "group": "Options",
+            "pages": [
+              "cli/options/prompt",
+              "cli/options/model",
+              "cli/options/yolo",
+              "cli/options/plan",
+              "cli/options/resume",
+              "cli/options/session-id"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "TypeScript SDK",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "sdk/introduction",
+              "sdk/installation",
+              "sdk/quick-start"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "sdk/api/query",
+              "sdk/api/message-types",
+              "sdk/api/permission-modes",
+              "sdk/api/query-instance"
+            ]
+          },
+          {
+            "group": "MCP Integration",
+            "pages": [
+              "sdk/mcp/overview",
+              "sdk/mcp/tool",
+              "sdk/mcp/create-server",
+              "sdk/mcp/examples"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "sdk/examples/single-turn",
+              "sdk/examples/multi-turn",
+              "sdk/examples/custom-permissions",
+              "sdk/examples/abort"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Extensions",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "extensions/introduction",
+              "extensions/extension-types",
+              "extensions/creating-extensions"
+            ]
+          },
+          {
+            "group": "Extension Types",
+            "pages": [
+              "extensions/agents",
+              "extensions/commands",
+              "extensions/context-providers",
+              "extensions/skills",
+              "extensions/mcp-servers"
+            ]
+          },
+          {
+            "group": "Publishing",
+            "pages": [
+              "extensions/releasing",
+              "extensions/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "developers/architecture",
+              "developers/contributing",
+              "developers/development-setup"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "developers/tools-system",
+              "developers/subagents-system",
+              "developers/configuration-system",
+              "developers/testing"
+            ]
+          },
+          {
+            "group": "Tools Reference",
+            "pages": [
+              "developers/tools/file-system",
+              "developers/tools/shell",
+              "developers/tools/task",
+              "developers/tools/memory",
+              "developers/tools/mcp-server",
+              "developers/tools/sandbox"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Terminal-first AI agent optimized for Qwen3-Coder models",
+    "Multi-protocol authentication (OAuth, OpenAI-compatible APIs)",
+    "Agentic workflow with subagents, skills, and tools",
+    "IDE integrations for VS Code, Zed, and JetBrains",
+    "TypeScript SDK for programmatic access",
+    "MCP (Model Context Protocol) support",
+    "Sandbox execution for safe command execution",
+    "Interactive and headless modes"
+  ],
+  "publicApiSurface": [
+    "CLI: qwen [options]",
+    "Commands: /auth, /help, /clear, /compress, /stats, /bug, /model, /exit",
+    "SDK: query(config)",
+    "SDK: tool(name, description, inputSchema, handler)",
+    "SDK: createSdkMcpServer(options)",
+    "Tools: read, write, edit, glob, grep, shell, web-fetch, lsp, mcp-client, task, skill",
+    "Options: --prompt, --model, --yolo, --plan, --resume, --session-id",
+    "Extensions: agents, commands, context providers, skills, MCP servers"
+  ]
+}
