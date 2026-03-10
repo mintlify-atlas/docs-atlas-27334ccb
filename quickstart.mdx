@@ -1,80 +1,377 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get started with Qwen Code in minutes"
 ---
 
-## Get started in three steps
-
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+Get up and running with Qwen Code quickly. This guide will walk you through your first session and show you the essential features.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  **Before you begin**: Make sure you've [installed Qwen Code](/installation).
 </Note>
+
+## Start Your First Session
+
+<Steps>
+  <Step title="Launch Qwen Code">
+    Open your terminal and navigate to your project directory:
+
+    ```bash
+    cd your-project
+    qwen
+    ```
+
+    On first launch, you'll be prompted to authenticate. You can choose between:
+    - **Qwen OAuth** (recommended): Free tier with 1,000 requests/day
+    - **API Key**: Use OpenAI, Anthropic, Gemini, or other compatible providers
+
+    <Tip>
+      If you're in a CI/CD environment or SSH session where browser OAuth isn't available, use the API key method instead.
+    </Tip>
+  </Step>
+
+  <Step title="Authenticate">
+    Run the auth command to set up your authentication:
+
+    ```bash
+    /auth
+    ```
+
+    **For Qwen OAuth:**
+    1. Select "Qwen OAuth" from the menu
+    2. A browser window will open
+    3. Sign in with your qwen.ai account
+    4. Return to the terminal - you're ready to go!
+
+    **For API Key:**
+    1. Select "API Key" from the menu
+    2. Choose your provider (OpenAI, Anthropic, Gemini, etc.)
+    3. Enter your API key when prompted
+
+    See the [Authentication](/authentication) guide for detailed configuration options.
+  </Step>
+
+  <Step title="Try Your First Prompt">
+    Now you're ready to interact with Qwen Code! Try some of these prompts:
+
+    ```text
+    What does this project do?
+    ```
+
+    ```text
+    Explain the codebase structure
+    ```
+
+    ```text
+    Help me refactor this function
+    ```
+
+    ```text
+    Generate unit tests for this module
+    ```
+
+    <Info>
+      You can reference specific files using `@filename` syntax, like: "Explain @src/main.ts"
+    </Info>
+  </Step>
+</Steps>
+
+## Essential Commands
+
+Learn the key commands to navigate your Qwen Code session.
+
+<AccordionGroup>
+  <Accordion title="/help - Show all available commands">
+    Display a list of all available commands and their descriptions.
+
+    ```bash
+    /help
+    ```
+  </Accordion>
+
+  <Accordion title="/clear - Clear conversation history">
+    Start a fresh conversation while keeping your configuration.
+
+    ```bash
+    /clear
+    ```
+  </Accordion>
+
+  <Accordion title="/model - Switch AI model">
+    Change to a different model mid-session.
+
+    ```bash
+    /model
+    ```
+
+    Select from your configured models or add a new one.
+  </Accordion>
+
+  <Accordion title="/stats - View session statistics">
+    See token usage, costs, and other session metrics.
+
+    ```bash
+    /stats
+    ```
+  </Accordion>
+
+  <Accordion title="/exit or /quit - Exit Qwen Code">
+    Save your session and exit the CLI.
+
+    ```bash
+    /exit
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Keyboard Shortcuts
+
+Make your workflow faster with these keyboard shortcuts:
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+C` | Cancel current operation |
+| `Ctrl+D` | Exit (on empty line) |
+| `Up/Down` | Navigate command history |
+
+## Headless Mode
+
+Run Qwen Code in non-interactive mode for scripts and automation:
+
+```bash
+qwen -p "your question or task"
+```
+
+Example uses:
+
+<CodeGroup>
+```bash Quick Code Review
+qwen -p "Review the code in src/ and suggest improvements"
+```
+
+```bash Generate Tests
+qwen -p "Generate unit tests for @src/api/users.ts"
+```
+
+```bash Documentation
+qwen -p "Create a README for this project"
+```
+</CodeGroup>
+
+See [Headless Mode](/features/headless-mode) for more details.
+
+## Reference Files
+
+You can reference specific files in your prompts using the `@` syntax:
+
+```text
+Explain @src/main.ts
+```
+
+```text
+Refactor @components/UserList.tsx to use hooks
+```
+
+```text
+Compare @old/api.ts with @new/api.ts
+```
+
+## Common Use Cases
+
+### Code Explanation
+<CodeGroup>
+```text Understand a function
+What does the calculateTotal function in @src/utils/cart.ts do?
+```
+
+```text Understand architecture
+Explain the overall architecture of this project
+```
+</CodeGroup>
+
+### Code Generation
+<CodeGroup>
+```text Create a new feature
+Create a user authentication system with JWT tokens
+```
+
+```text Generate tests
+Generate comprehensive unit tests for @src/services/payment.ts
+```
+</CodeGroup>
+
+### Debugging
+<CodeGroup>
+```text Find bugs
+Why is this error occurring in @src/api/products.ts?
+```
+
+```text Performance issues
+Analyze performance bottlenecks in @src/utils/parser.ts
+```
+</CodeGroup>
+
+### Refactoring
+<CodeGroup>
+```text Modernize code
+Refactor @src/legacy/utils.js to use ES6+ features
+```
+
+```text Improve structure
+Restructure @src/components/ to follow best practices
+```
+</CodeGroup>
+
+## Advanced Features
+
+Once you're comfortable with the basics, explore these powerful features:
+
+<CardGroup cols={2}>
+  <Card title="Approval Modes" icon="shield-check" href="/features/approval-modes">
+    Control how Qwen Code executes commands with different permission levels
+  </Card>
+  
+  <Card title="Subagents" icon="users" href="/features/subagents">
+    Delegate complex tasks to specialized AI agents
+  </Card>
+  
+  <Card title="Skills" icon="graduation-cap" href="/features/skills">
+    Extend Qwen Code with reusable skill modules
+  </Card>
+  
+  <Card title="MCP Integration" icon="plug" href="/features/mcp">
+    Connect to Model Context Protocol servers
+  </Card>
+</CardGroup>
+
+## Session Management
+
+### Save and Resume Sessions
+
+Your session history is automatically saved. To resume a previous session:
+
+```bash
+qwen --resume <session-id>
+```
+
+List your recent sessions:
+
+```bash
+/stats
+```
+
+### Clear History
+
+If you want to start fresh while keeping your configuration:
+
+```bash
+/clear
+```
+
+## Configuration
+
+Customize Qwen Code to fit your workflow:
+
+### Model Selection
+
+Set your preferred model in `~/.qwen/settings.json`:
+
+```json
+{
+  "model": {
+    "name": "qwen3-coder-plus"
+  }
+}
+```
+
+Or switch models on the fly:
+
+```bash
+/model
+```
+
+### Approval Mode
+
+Choose how Qwen Code handles command execution:
+
+- **Plan**: Review plan before execution
+- **Default**: Approve each command
+- **Auto-edit**: Auto-approve file edits
+- **YOLO**: Auto-approve everything
+
+Set via command line:
+
+```bash
+qwen --yolo    # Auto-approve everything
+qwen --plan    # Plan mode
+```
+
+Or change mid-session:
+
+```bash
+/approval-mode
+```
+
+Learn more in [Approval Modes](/features/approval-modes).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Authentication fails">
+    If OAuth fails:
+    1. Make sure you have a browser available
+    2. Try clearing your credentials: `rm -rf ~/.qwen/credentials`
+    3. Use API key authentication instead in headless environments
+
+    For API key issues:
+    1. Verify your API key is correct
+    2. Check that the provider is properly configured
+    3. Ensure you have network access to the API endpoint
+  </Accordion>
+
+  <Accordion title="Command not found">
+    If you get "qwen: command not found":
+    1. Make sure you've installed Qwen Code globally
+    2. Restart your terminal after installation
+    3. Check that npm global bin is in your PATH
+
+    ```bash
+    npm install -g @qwen-code/qwen-code
+    ```
+  </Accordion>
+
+  <Accordion title="Slow responses">
+    If responses are slow:
+    1. Check your internet connection
+    2. Try a different model (some are faster)
+    3. Use `/compress` to reduce context size
+    4. Check API service status for your provider
+  </Accordion>
+
+  <Accordion title="Unexpected behavior">
+    If Qwen Code behaves unexpectedly:
+    1. Run `/clear` to reset context
+    2. Check approval mode settings
+    3. Verify your configuration in `~/.qwen/settings.json`
+    4. Use `/bug` to report issues with system info
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Explore Interactive Mode" icon="terminal" href="/features/interactive-mode">
+    Learn all the features of the interactive terminal UI
+  </Card>
+  
+  <Card title="Configure Providers" icon="sliders" href="/configuration/model-providers">
+    Set up multiple AI providers and models
+  </Card>
+  
+  <Card title="Integrate with Your IDE" icon="window" href="/ide-integration/overview">
+    Use Qwen Code inside VS Code, Zed, or JetBrains
+  </Card>
+  
+  <Card title="Advanced Features" icon="sparkles" href="/features/subagents">
+    Explore subagents, skills, and more
+  </Card>
+</CardGroup>

@@ -1,122 +1,218 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Qwen Code",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#6d4ff3",
+    "light": "#bca1f6",
+    "dark": "#6d4ff3"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/5fcd1510-8541-4271-9e7a-96ade219e13e.png",
+  "logo": {
+    "light": "https://media.brand.dev/5fcd1510-8541-4271-9e7a-96ade219e13e.png",
+    "dark": "https://media.brand.dev/5fcd1510-8541-4271-9e7a-96ade219e13e.png"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/QwenLM/qwen-code"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/QwenLM/qwen-code",
+      "discord": "https://discord.gg/ycKBjdNd"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Getting Started",
             "pages": [
-              "index",
+              "introduction",
+              "installation",
               "quickstart",
-              "development"
+              "authentication"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Features",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "features/interactive-mode",
+              "features/headless-mode",
+              "features/commands",
+              "features/approval-modes",
+              "features/subagents",
+              "features/skills",
+              "features/mcp"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Configuration",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "configuration/settings",
+              "configuration/model-providers",
+              "configuration/environment-variables",
+              "configuration/trusted-folders",
+              "configuration/qwenignore"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "IDE Integration",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "ide-integration/overview",
+              "ide-integration/vscode",
+              "ide-integration/zed",
+              "ide-integration/jetbrains"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/sandbox",
+              "advanced/lsp",
+              "advanced/token-caching",
+              "advanced/memory",
+              "advanced/checkpointing"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "CLI Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Commands",
             "pages": [
-              "api-reference/introduction"
+              "cli/overview",
+              "cli/auth",
+              "cli/help",
+              "cli/clear",
+              "cli/compress",
+              "cli/model",
+              "cli/stats",
+              "cli/bug"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Options",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "cli/options/prompt",
+              "cli/options/model",
+              "cli/options/yolo",
+              "cli/options/plan",
+              "cli/options/resume",
+              "cli/options/session-id"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "TypeScript SDK",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "sdk/introduction",
+              "sdk/installation",
+              "sdk/quick-start"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "sdk/api/query",
+              "sdk/api/message-types",
+              "sdk/api/permission-modes",
+              "sdk/api/query-instance"
+            ]
+          },
+          {
+            "group": "MCP Integration",
+            "pages": [
+              "sdk/mcp/overview",
+              "sdk/mcp/tool",
+              "sdk/mcp/create-server",
+              "sdk/mcp/examples"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "sdk/examples/single-turn",
+              "sdk/examples/multi-turn",
+              "sdk/examples/custom-permissions",
+              "sdk/examples/abort"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Extensions",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "extensions/introduction",
+              "extensions/extension-types",
+              "extensions/creating-extensions"
+            ]
+          },
+          {
+            "group": "Extension Types",
+            "pages": [
+              "extensions/agents",
+              "extensions/commands",
+              "extensions/context-providers",
+              "extensions/skills",
+              "extensions/mcp-servers"
+            ]
+          },
+          {
+            "group": "Publishing",
+            "pages": [
+              "extensions/releasing",
+              "extensions/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "developers/architecture",
+              "developers/contributing",
+              "developers/development-setup"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "developers/tools-system",
+              "developers/subagents-system",
+              "developers/configuration-system",
+              "developers/testing"
+            ]
+          },
+          {
+            "group": "Tools Reference",
+            "pages": [
+              "developers/tools/file-system",
+              "developers/tools/shell",
+              "developers/tools/task",
+              "developers/tools/memory",
+              "developers/tools/mcp-server",
+              "developers/tools/sandbox"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }
